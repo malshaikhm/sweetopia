@@ -1,0 +1,71 @@
+@font-face{font-family:Lemonada;src:url(fonts/lemonada-arabic.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Lemonada;src:url(fonts/lemonada-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{
+  --burgundy:#5a0115;
+  --cream:#fdf0dc;
+  --gold:#dfab6c;
+  --cocoa:#6b3a35;
+  --scallop:clamp(34px,5vw,56px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--burgundy) var(--cream)}
+body{background:var(--cream);color:var(--burgundy);font:400 1.0625rem/1.8 Alexandria,Tahoma,sans-serif}
+::selection{background:var(--gold);color:var(--burgundy)}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Lemonada,Alexandria,Tahoma,sans-serif;font-weight:600;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+/* Burgundy bands end in a scalloped edge, like a cupcake paper */
+.hero,.order{position:relative;background:var(--burgundy);color:var(--cream);text-align:center}
+.hero::after,.order::before{
+  content:"";position:absolute;inset-inline:0;height:calc(var(--scallop)/2);
+  background:radial-gradient(circle at 50% 0,var(--burgundy) calc(var(--scallop)/2 - 1px),transparent calc(var(--scallop)/2)) 50% 0/var(--scallop) 100% repeat-x;
+}
+.hero::after{top:calc(100% - 1px)}
+.order::before{bottom:calc(100% - 1px);transform:scaleY(-1)}
+
+.hero{display:grid;justify-items:center;padding:clamp(2.5rem,7vh,5rem) 1.5rem clamp(2.25rem,6vh,4rem)}
+.logo{width:min(82vw,30rem)}
+.hero h1{margin-top:2.25rem;max-width:18em;font-size:clamp(1.4rem,1.1rem + 1.5vw,2.1rem);line-height:1.75}
+
+.button{
+  display:inline-flex;align-items:center;gap:.65rem;margin-top:1.75rem;padding:.85rem 1.9rem;
+  border-radius:99px;background:var(--cream);color:var(--burgundy);
+  font-weight:600;text-decoration:none;box-shadow:0 0 0 4px var(--burgundy),0 0 0 5px var(--gold);
+  transition:background-color .25s cubic-bezier(.16,1,.3,1);
+}
+.button:hover{background:var(--gold)}
+.button:focus-visible{outline-color:var(--cream);outline-offset:8px}
+.button svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+
+.menu{max-width:68rem;margin-inline:auto;padding:calc(var(--scallop) + 3rem) 1.25rem calc(var(--scallop) + 4rem)}
+.menu h2,.order h2{font-size:clamp(1.75rem,1.4rem + 1.8vw,2.6rem);line-height:1.6;text-align:center}
+.items{list-style:none;padding:0;margin-top:1.75rem;display:grid;gap:2.75rem}
+.items img{width:100%;border-radius:1.25rem}
+.items h3{margin-top:1rem;font-size:1.4rem;line-height:1.7}
+.items p{color:var(--cocoa)}
+
+.order{padding:3rem 1.5rem 4rem}
+.lead{margin-top:.5rem;text-wrap:balance}
+.also{margin-top:2.75rem}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem 3.5rem;margin-top:.75rem}
+.social dt{color:var(--gold);font-size:.95rem}
+.social dd{margin:0;font-weight:500}
+.social a{display:inline-block;padding-block:.35rem;text-decoration-color:var(--gold);text-underline-offset:.35em}
+.social dd>bdi{display:inline-block;padding-block:.35rem}
+
+@media (min-width:46rem){
+  .items{display:block;columns:2;column-gap:3.5rem;margin-top:2.5rem}
+  .items li{break-inside:avoid;margin-bottom:3.25rem}
+  .items li:nth-child(3){padding-top:4.5rem}
+  .items li:nth-child(2){break-after:column}
+  .items li:nth-child(even){margin-bottom:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .logo{animation:rise .9s cubic-bezier(.16,1,.3,1)}
+  @keyframes rise{from{transform:translateY(14px) scale(.96);filter:blur(5px)}}
+}
