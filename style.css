@@ -74,10 +74,9 @@ a{color:inherit}
 @media (prefers-reduced-motion:no-preference) and (hover:hover){
   .photo:hover img{scale:1.08;rotate:-1.2deg}
 }
-/* Touch screens have no hover, so the photos settle as they scroll into view */
+/* Touch screens have no hover: script.js plays the same move when a photo scrolls into view or is tapped */
 @media (prefers-reduced-motion:no-preference) and (hover:none){
-  @supports (animation-timeline:view()){
-    .photo img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
-    @keyframes settle{from{transform:scale(1.15)}}
-  }
+  .photo.play img{animation:nudge 1.3s cubic-bezier(.45,0,.2,1)}
+  li:nth-child(even) .photo.play img{animation-delay:.15s}
+  @keyframes nudge{45%{scale:1.1;rotate:-1.5deg}}
 }
